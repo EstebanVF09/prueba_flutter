@@ -9,6 +9,11 @@ class DeleteFavoriteCountry extends FavoriteCountriesEvent {
   DeleteFavoriteCountry({required this.id});
 }
 
+class DeleteFavoriteCountryByName extends FavoriteCountriesEvent {
+  final String countryName;
+  DeleteFavoriteCountryByName({required this.countryName});
+}
+
 class SaveFavoriteCountries extends FavoriteCountriesEvent {
   final String countryName;
   SaveFavoriteCountries({required this.countryName});

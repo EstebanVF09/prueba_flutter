@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:prueba_homecenter/data/models/countries_response.dart';
+import 'package:prueba_homecenter/presentation/bloc/countries/countries_bloc.dart';
+import 'package:prueba_homecenter/presentation/bloc/favorite_countries/favorite_countries_bloc.dart';
 import 'package:prueba_homecenter/presentation/views/countries_details_view.dart';
 
 class CountryGeneralInformation extends StatelessWidget {
@@ -11,6 +14,9 @@ class CountryGeneralInformation extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        context.read<CountriesBloc>().add(
+          GetCountryByName(countryName: country.name!.official!),
+        );
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -27,8 +33,24 @@ class CountryGeneralInformation extends StatelessWidget {
             children: [
               ListTile(
                 trailing: IconButton(
-                  onPressed: () {},
-                  icon: Icon(true ? Icons.favorite : Icons.favorite_border),
+                  onPressed: () {
+                    if (country.isFavorite) {
+                      context.read<FavoriteCountriesBloc>().add(
+                        DeleteFavoriteCountryByName(
+                          countryName: country.name!.official!,
+                        ),
+                      );
+                    } else {
+                      context.read<FavoriteCountriesBloc>().add(
+                        SaveFavoriteCountries(
+                          countryName: country.name!.official!,
+                        ),
+                      );
+                    }
+                  },
+                  icon: Icon(
+                    country.isFavorite ? Icons.favorite : Icons.favorite_border,
+                  ),
                 ),
                 title: Text(country.name?.official ?? ""),
                 subtitle: RichText(

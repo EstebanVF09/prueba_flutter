@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:prueba_homecenter/data/database/favorite_countries.dart';
 import 'package:prueba_homecenter/di/dependency_injection_configuration.dart';
 import 'package:prueba_homecenter/domain/uses_cases/countries_service.dart';
+import 'package:prueba_homecenter/domain/uses_cases/favorite_countries_service.dart';
 import 'package:prueba_homecenter/presentation/bloc/countries/countries_bloc.dart';
+import 'package:prueba_homecenter/presentation/bloc/favorite_countries/favorite_countries_bloc.dart';
 import 'package:prueba_homecenter/presentation/views/countries_view.dart';
 
 void main() async {
@@ -46,9 +47,18 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: BlocProvider(
-        create: (context) =>
-            CountriesBloc(countriesService: getIt<CountriesService>()),
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                CountriesBloc(countriesService: getIt<CountriesService>()),
+          ),
+          BlocProvider(
+            create: (context) => FavoriteCountriesBloc(
+              favoriteCountries: getIt<FavoriteCountriesService>(),
+            ),
+          ),
+        ],
         child: CountriesView(),
       ),
     );

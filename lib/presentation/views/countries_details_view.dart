@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:prueba_homecenter/presentation/bloc/countries/countries_bloc.dart';
 
 class CountriesDetailsView extends StatelessWidget {
   final String countryName;
@@ -7,8 +9,14 @@ class CountriesDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Country Details')),
-      body: const Center(child: Text('Detalles del país aquí')),
+      appBar: AppBar(title: Text(countryName)),
+      body: BlocBuilder<CountriesBloc, CountriesState>(
+        builder: (context, state) {
+          return Center(
+            child: Text(state.country?.name?.official ?? "Cargando"),
+          );
+        },
+      ),
     );
   }
 }

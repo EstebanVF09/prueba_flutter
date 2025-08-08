@@ -34,7 +34,7 @@ class CountriesResponse {
   String? startOfWeek;
   CapitalInfo? capitalInfo;
   PostalCode? postalCode;
-
+  bool isFavorite;
   CountriesResponse({
     this.name,
     this.tld,
@@ -71,6 +71,7 @@ class CountriesResponse {
     this.startOfWeek,
     this.capitalInfo,
     this.postalCode,
+    this.isFavorite = false,
   });
 }
 

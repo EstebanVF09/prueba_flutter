@@ -16,6 +16,16 @@ class FavoriteCountriesServiceImpl implements FavoriteCountriesService {
   }
 
   @override
+  Future<int> deleteByName({required String countryName}) async {
+    final country = await favoriteCountriesRepository.getByName(
+      countryName: countryName,
+    );
+    if (country == null) return 0;
+    final result = await favoriteCountriesRepository.delete(id: country.id);
+    return result;
+  }
+
+  @override
   Future<List<FavoriteCountry>> getAll() async {
     final result = await favoriteCountriesRepository.getAll();
     return result;

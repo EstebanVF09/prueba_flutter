@@ -14,6 +14,7 @@ class FavoriteCountriesBloc
     on<GetFavoriteCountries>(getFavoriteCountries);
     on<DeleteFavoriteCountry>(deleteFavoriteCountry);
     on<SaveFavoriteCountries>(saveFavoriteCountries);
+    on<DeleteFavoriteCountryByName>(deleteFavoriteCountryByName);
   }
   void getFavoriteCountries(
     GetFavoriteCountries event,
@@ -31,6 +32,18 @@ class FavoriteCountriesBloc
   ) async {
     try {
       final response = await favoriteCountries.delete(id: event.id);
+      // emit(state.copyWith(response));
+    } catch (ex) {}
+  }
+
+  void deleteFavoriteCountryByName(
+    DeleteFavoriteCountryByName event,
+    Emitter<FavoriteCountriesState> emit,
+  ) async {
+    try {
+      final response = await favoriteCountries.deleteByName(
+        countryName: event.countryName,
+      );
       // emit(state.copyWith(response));
     } catch (ex) {}
   }
