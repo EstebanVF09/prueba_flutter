@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:prueba_homecenter/data/models/countries_response.dart';
 import 'package:prueba_homecenter/domain/uses_cases/countries_service.dart';

@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:prueba_homecenter/data/database/favorite_countries.dart';
 import 'package:prueba_homecenter/domain/uses_cases/favorite_countries_service.dart';
@@ -37,9 +38,7 @@ class FavoriteCountriesBloc
         final getFavorites = await favoriteCountries.getAll();
         emit(state.copyWith(favoriteCountries: getFavorites));
       }
-    } catch (ex) {
-      print(ex);
-    }
+    } catch (ex) {}
   }
 
   void saveFavoriteCountries(
@@ -47,10 +46,7 @@ class FavoriteCountriesBloc
     Emitter<FavoriteCountriesState> emit,
   ) async {
     try {
-      final response = await favoriteCountries.insert(
-        countryName: event.countryName,
-      );
-      // emit(state.copyWith(response));
+      await favoriteCountries.insert(countryName: event.countryName);
     } catch (ex) {}
   }
 }

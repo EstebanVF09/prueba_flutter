@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:prueba_homecenter/core/dio/dio_impl.dart';
 import 'package:prueba_homecenter/data/database/favorite_countries.dart';
