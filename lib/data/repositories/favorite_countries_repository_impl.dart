@@ -26,7 +26,7 @@ class FavoriteCountriesRepositoryImpl implements FavoriteCountriesRepository {
   Future<int> insert({required String countryName}) async {
     final result = await database
         .into(database.favoriteCountries)
-        .insert(FavoriteCountriesCompanion.insert(countryName: 'Moldova'));
+        .insert(FavoriteCountriesCompanion.insert(countryName: countryName));
     return result;
   }
 

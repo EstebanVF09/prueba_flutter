@@ -19,13 +19,15 @@ class CountriesServiceImpl implements CountriesService {
     final favoriteNames = favorites.map((f) => f.countryName).toSet();
 
     for (var country in response) {
-      country.isFavorite = favoriteNames.contains(country.name?.official);
+      country.isFavoriteNotifier.value = favoriteNames.contains(
+        country.name?.official,
+      );
     }
     return response;
   }
 
   @override
-  Future<CountryResponse> getCountryByName(String name) async {
+  Future<List<CountriesResponse>> getCountryByName(String name) async {
     final response = await countriesRepository.getCountryByName(name);
     return response;
   }

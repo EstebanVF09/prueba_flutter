@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class CountriesResponse {
   Name? name;
   List<String>? tld;
@@ -35,6 +37,7 @@ class CountriesResponse {
   CapitalInfo? capitalInfo;
   PostalCode? postalCode;
   bool isFavorite;
+  ValueNotifier<bool> isFavoriteNotifier = ValueNotifier(false);
   CountriesResponse({
     this.name,
     this.tld,
@@ -72,7 +75,8 @@ class CountriesResponse {
     this.capitalInfo,
     this.postalCode,
     this.isFavorite = false,
-  });
+    bool isFavoriteNotifier = false,
+  }) : isFavoriteNotifier = ValueNotifier(isFavoriteNotifier);
 }
 
 class CapitalInfo {

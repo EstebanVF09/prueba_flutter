@@ -32,25 +32,32 @@ class CountryGeneralInformation extends StatelessWidget {
           child: Column(
             children: [
               ListTile(
-                trailing: IconButton(
-                  onPressed: () {
-                    if (country.isFavorite) {
-                      context.read<FavoriteCountriesBloc>().add(
-                        DeleteFavoriteCountryByName(
-                          countryName: country.name!.official!,
-                        ),
-                      );
-                    } else {
-                      context.read<FavoriteCountriesBloc>().add(
-                        SaveFavoriteCountries(
-                          countryName: country.name!.official!,
-                        ),
-                      );
-                    }
+                trailing: ValueListenableBuilder<bool>(
+                  valueListenable: country.isFavoriteNotifier,
+                  builder: (_, isFav, __) {
+                    return IconButton(
+                      onPressed: () {
+                        country.isFavoriteNotifier.value = !isFav;
+                        if (isFav) {
+                          context.read<FavoriteCountriesBloc>().add(
+                            DeleteFavoriteCountryByName(
+                              countryName: country.name!.official!,
+                            ),
+                          );
+                        } else {
+                          context.read<FavoriteCountriesBloc>().add(
+                            SaveFavoriteCountries(
+                              countryName: country.name!.official!,
+                            ),
+                          );
+                        }
+                      },
+                      icon: Icon(
+                        isFav ? Icons.favorite : Icons.favorite_border,
+                        color: isFav ? Colors.red : null,
+                      ),
+                    );
                   },
-                  icon: Icon(
-                    country.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  ),
                 ),
                 title: Text(country.name?.official ?? ""),
                 subtitle: RichText(

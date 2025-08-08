@@ -12,9 +12,8 @@ class CountriesDetailsView extends StatelessWidget {
       appBar: AppBar(title: Text(countryName)),
       body: BlocBuilder<CountriesBloc, CountriesState>(
         builder: (context, state) {
-          return Center(
-            child: Text(state.country?.name?.official ?? "Cargando"),
-          );
+          final country = state.country?.firstOrNull;
+          return Center(child: Text(country?.name?.official ?? "Cargando"));
         },
       ),
     );
