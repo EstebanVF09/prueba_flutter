@@ -1,5 +1,4 @@
 import 'package:prueba_homecenter/data/models/countries_response.dart';
-import 'package:prueba_homecenter/data/models/country_response.dart';
 import 'package:prueba_homecenter/domain/repositories/countries_repository.dart';
 import 'package:prueba_homecenter/domain/repositories/favorite_countries_repository.dart';
 import 'package:prueba_homecenter/domain/uses_cases/countries_service.dart';

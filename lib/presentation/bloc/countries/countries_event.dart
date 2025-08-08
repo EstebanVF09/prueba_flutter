@@ -8,3 +8,5 @@ class GetCountryByName extends CountriesEvent {
   final String countryName;
   GetCountryByName({required this.countryName});
 }
+
+class RestoreSelectedCountry extends CountriesEvent {}

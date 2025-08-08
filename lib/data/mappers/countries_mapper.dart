@@ -411,17 +411,280 @@ class IddMapper {
   Idd toEntity() => Idd(root: root, suffixes: suffixes);
 }
 
+// class LanguagesMapper {
+//   String? ron;
+
+//   LanguagesMapper({this.ron});
+
+//   factory LanguagesMapper.fromJson(Map<String, dynamic> json) =>
+//       LanguagesMapper(ron: json["ron"]);
+
+//   Map<String, dynamic> toJson() => {"ron": ron};
+
+//   Languages toEntity() => Languages(ron: ron);
+// }
+
 class LanguagesMapper {
   String? ron;
+  String? swe;
+  String? est;
+  String? por;
+  String? slv;
+  String? fra;
+  String? dan;
+  String? ukr;
+  String? deu;
+  String? lit;
+  String? cnr;
+  String? cat;
+  String? ita;
+  String? gsw;
+  String? roh;
+  String? fao;
+  String? ell;
+  String? rus;
+  String? sqi;
+  String? srp;
+  String? hrv;
+  String? ces;
+  String? slk;
+  String? fin;
+  String? ltz;
+  String? eng;
+  String? nrf;
+  String? isl;
+  String? mkd;
+  String? nor;
+  String? nld;
+  String? bel;
+  String? mlt;
+  String? nfr;
+  String? gle;
+  String? lat;
+  String? spa;
+  String? eus;
+  String? glc;
+  String? bul;
+  String? pol;
+  String? hun;
+  String? glv;
+  String? lav;
+  String? nno;
+  String? nob;
+  String? smi;
+  String? tur;
+  String? bos;
 
-  LanguagesMapper({this.ron});
+  LanguagesMapper({
+    this.ron,
+    this.swe,
+    this.est,
+    this.por,
+    this.slv,
+    this.fra,
+    this.dan,
+    this.ukr,
+    this.deu,
+    this.lit,
+    this.cnr,
+    this.cat,
+    this.ita,
+    this.gsw,
+    this.roh,
+    this.fao,
+    this.ell,
+    this.rus,
+    this.sqi,
+    this.srp,
+    this.hrv,
+    this.ces,
+    this.slk,
+    this.fin,
+    this.ltz,
+    this.eng,
+    this.nrf,
+    this.isl,
+    this.mkd,
+    this.nor,
+    this.nld,
+    this.bel,
+    this.mlt,
+    this.nfr,
+    this.gle,
+    this.lat,
+    this.spa,
+    this.eus,
+    this.glc,
+    this.bul,
+    this.pol,
+    this.hun,
+    this.glv,
+    this.lav,
+    this.nno,
+    this.nob,
+    this.smi,
+    this.tur,
+    this.bos,
+  });
 
   factory LanguagesMapper.fromJson(Map<String, dynamic> json) =>
-      LanguagesMapper(ron: json["ron"]);
+      LanguagesMapper(
+        ron: json["ron"] as String?,
+        swe: json["swe"] as String?,
+        est: json["est"] as String?,
+        por: json["por"] as String?,
+        slv: json["slv"] as String?,
+        fra: json["fra"] as String?,
+        dan: json["dan"] as String?,
+        ukr: json["ukr"] as String?,
+        deu: json["deu"] as String?,
+        lit: json["lit"] as String?,
+        cnr: json["cnr"] as String?,
+        cat: json["cat"] as String?,
+        ita: json["ita"] as String?,
+        gsw: json["gsw"] as String?,
+        roh: json["roh"] as String?,
+        fao: json["fao"] as String?,
+        ell: json["ell"] as String?,
+        rus: json["rus"] as String?,
+        sqi: json["sqi"] as String?,
+        srp: json["srp"] as String?,
+        hrv: json["hrv"] as String?,
+        ces: json["ces"] as String?,
+        slk: json["slk"] as String?,
+        fin: json["fin"] as String?,
+        ltz: json["ltz"] as String?,
+        eng: json["eng"] as String?,
+        nrf: json["nrf"] as String?,
+        isl: json["isl"] as String?,
+        mkd: json["mkd"] as String?,
+        nor: json["nor"] as String?,
+        nld: json["nld"] as String?,
+        bel: json["bel"] as String?,
+        mlt: json["mlt"] as String?,
+        nfr: json["nfr"] as String?,
+        gle: json["gle"] as String?,
+        lat: json["lat"] as String?,
+        spa: json["spa"] as String?,
+        eus: json["eus"] as String?,
+        glc: json["glc"] as String?,
+        bul: json["bul"] as String?,
+        pol: json["pol"] as String?,
+        hun: json["hun"] as String?,
+        glv: json["glv"] as String?,
+        lav: json["lav"] as String?,
+        nno: json["nno"] as String?,
+        nob: json["nob"] as String?,
+        smi: json["smi"] as String?,
+        tur: json["tur"] as String?,
+        bos: json["bos"] as String?,
+      );
 
-  Map<String, dynamic> toJson() => {"ron": ron};
+  Map<String, dynamic> toJson() => {
+    'ron': ron,
+    'swe': swe,
+    'est': est,
+    'por': por,
+    'slv': slv,
+    'fra': fra,
+    'dan': dan,
+    'ukr': ukr,
+    'deu': deu,
+    'lit': lit,
+    'cnr': cnr,
+    'cat': cat,
+    'ita': ita,
+    'gsw': gsw,
+    'roh': roh,
+    'fao': fao,
+    'ell': ell,
+    'rus': rus,
+    'sqi': sqi,
+    'srp': srp,
+    'hrv': hrv,
+    'ces': ces,
+    'slk': slk,
+    'fin': fin,
+    'ltz': ltz,
+    'eng': eng,
+    'nrf': nrf,
+    'isl': isl,
+    'mkd': mkd,
+    'nor': nor,
+    'nld': nld,
+    'bel': bel,
+    'mlt': mlt,
+    'nfr': nfr,
+    'gle': gle,
+    'lat': lat,
+    'spa': spa,
+    'eus': eus,
+    'glc': glc,
+    'bul': bul,
+    'pol': pol,
+    'hun': hun,
+    'glv': glv,
+    'lav': lav,
+    'nno': nno,
+    'nob': nob,
+    'smi': smi,
+    'tur': tur,
+    'bos': bos,
+  };
 
-  Languages toEntity() => Languages(ron: ron);
+  Languages toEntity() {
+    return Languages(
+      ron: ron,
+      swe: swe,
+      est: est,
+      por: por,
+      slv: slv,
+      fra: fra,
+      dan: dan,
+      ukr: ukr,
+      deu: deu,
+      lit: lit,
+      cnr: cnr,
+      cat: cat,
+      ita: ita,
+      gsw: gsw,
+      roh: roh,
+      fao: fao,
+      ell: ell,
+      rus: rus,
+      sqi: sqi,
+      srp: srp,
+      hrv: hrv,
+      ces: ces,
+      slk: slk,
+      fin: fin,
+      ltz: ltz,
+      eng: eng,
+      nrf: nrf,
+      isl: isl,
+      mkd: mkd,
+      nor: nor,
+      nld: nld,
+      bel: bel,
+      mlt: mlt,
+      nfr: nfr,
+      gle: gle,
+      lat: lat,
+      spa: spa,
+      eus: eus,
+      glc: glc,
+      bul: bul,
+      pol: pol,
+      hun: hun,
+      glv: glv,
+      lav: lav,
+      nno: nno,
+      nob: nob,
+      smi: smi,
+      tur: tur,
+      bos: bos,
+    );
+  }
 }
 
 class MapsMapper {

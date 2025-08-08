@@ -1,17 +1,17 @@
+import 'package:prueba_homecenter/core/dio/dio_impl.dart';
 import 'package:prueba_homecenter/core/exceptions/server_exception.dart';
 import 'package:prueba_homecenter/data/mappers/countries_mapper.dart';
 import 'package:prueba_homecenter/data/models/countries_response.dart';
-import 'package:prueba_homecenter/data/models/country_response.dart';
 import 'package:prueba_homecenter/domain/repositories/countries_repository.dart';
-import 'package:dio/dio.dart';
 
 class CountriesRepositoryImpl implements CountriesRepository {
-  final Dio dio;
+  final DioImpl dioImpl;
 
-  CountriesRepositoryImpl({required this.dio});
+  CountriesRepositoryImpl({required this.dioImpl});
 
   @override
   Future<List<CountriesResponse>> getCountries() async {
+    final dio = await dioImpl.dio();
     final response = await dio.get(
       "https://restcountries.com/v3.1/region/europe",
     );
@@ -31,6 +31,7 @@ class CountriesRepositoryImpl implements CountriesRepository {
 
   @override
   Future<List<CountriesResponse>> getCountryByName(String name) async {
+    final dio = await dioImpl.dio(useCache: true);
     final response = await dio.get(
       "https://restcountries.com/v3.1/translation/$name",
     );

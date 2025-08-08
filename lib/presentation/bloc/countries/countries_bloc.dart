@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:prueba_homecenter/data/models/countries_response.dart';
-import 'package:prueba_homecenter/data/models/country_response.dart';
 import 'package:prueba_homecenter/domain/uses_cases/countries_service.dart';
 
 part 'countries_event.dart';
@@ -13,7 +12,9 @@ class CountriesBloc extends Bloc<CountriesEvent, CountriesState> {
   CountriesBloc({required this.countriesService}) : super(CountriesState()) {
     on<GetCountries>(getCountries);
     on<GetCountryByName>(getCountryByName);
-
+    on<RestoreSelectedCountry>(
+      (event, emitter) => state.copyWith(country: null),
+    );
     add(GetCountries());
   }
 

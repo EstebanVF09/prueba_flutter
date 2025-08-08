@@ -15,13 +15,13 @@ class CountryGeneralInformation extends StatelessWidget {
     return InkWell(
       onTap: () {
         context.read<CountriesBloc>().add(
-          GetCountryByName(countryName: country.name!.official!),
+          GetCountryByName(countryName: country.name!.common!),
         );
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) =>
-                CountriesDetailsView(countryName: country.name!.official!),
+                CountriesDetailsView(countryName: country.name!.common!),
           ),
         );
       },
@@ -41,13 +41,13 @@ class CountryGeneralInformation extends StatelessWidget {
                         if (isFav) {
                           context.read<FavoriteCountriesBloc>().add(
                             DeleteFavoriteCountryByName(
-                              countryName: country.name!.official!,
+                              countryName: country.name!.common!,
                             ),
                           );
                         } else {
                           context.read<FavoriteCountriesBloc>().add(
                             SaveFavoriteCountries(
-                              countryName: country.name!.official!,
+                              countryName: country.name!.common!,
                             ),
                           );
                         }
@@ -60,16 +60,6 @@ class CountryGeneralInformation extends StatelessWidget {
                   },
                 ),
                 title: Text(country.name?.official ?? ""),
-                subtitle: RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(text: "Capitales: "),
-                      ...country.capital!.map(
-                        (capital) => TextSpan(text: capital),
-                      ),
-                    ],
-                  ),
-                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(16.0),

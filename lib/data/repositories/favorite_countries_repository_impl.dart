@@ -42,7 +42,7 @@ class FavoriteCountriesRepositoryImpl implements FavoriteCountriesRepository {
   Future<FavoriteCountry?> getByName({required String countryName}) async {
     final result = await (database.select(
       database.favoriteCountries,
-    )..where((c) => c.countryName.equals(countryName))).getSingleOrNull();
-    return result;
+    )..where((c) => c.countryName.equals(countryName))).get();
+    return result.isNotEmpty ? result.first : null;
   }
 }
