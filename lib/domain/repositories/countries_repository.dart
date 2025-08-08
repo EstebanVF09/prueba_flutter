@@ -1,7 +1,7 @@
-import 'package:prueba_homecenter/data/database/favorite_countries.dart';
+import 'package:prueba_homecenter/data/models/countries_response.dart';
+import 'package:prueba_homecenter/data/models/country_response.dart';
 
 abstract class CountriesRepository {
-  Future<int> insert({String countryName});
-  Future<List<FavoriteCountry>> getAll();
-  Future<int> delete({String countryName});
+  Future<List<CountriesResponse>> getCountries();
+  Future<CountryResponse> getCountryByName(String name);
 }

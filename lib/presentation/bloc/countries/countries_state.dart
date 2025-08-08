@@ -2,8 +2,12 @@ part of 'countries_bloc.dart';
 
 class CountriesState {
   final List<CountriesResponse>? countries;
-  const CountriesState({this.countries});
+  final CountryResponse? country;
+  const CountriesState({this.countries, this.country});
 
-  copyWith(List<CountriesResponse>? countries) =>
-      CountriesState(countries: countries ?? this.countries);
+  copyWith({List<CountriesResponse>? countries, CountryResponse? country}) =>
+      CountriesState(
+        countries: countries ?? this.countries,
+        country: country ?? this.country,
+      );
 }

@@ -8,20 +8,7 @@ import 'package:prueba_homecenter/presentation/views/countries_view.dart';
 
 void main() async {
   dependencyInjectionConfiguration();
-
   WidgetsFlutterBinding.ensureInitialized();
-
-  final database = AppDatabase();
-
-  await database
-      .into(database.favoriteCountries)
-      .insert(FavoriteCountriesCompanion.insert(countryName: 'Moldova'));
-  List<FavoriteCountry> allItems = await database
-      .select(database.favoriteCountries)
-      .get();
-
-  print('items in database: $allItems');
-
   runApp(const MyApp());
 }
 

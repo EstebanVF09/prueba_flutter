@@ -30,7 +30,7 @@ class CountriesRepositoryImpl implements CountriesRepository {
   }
 
   @override
-  Future<List<CountryResponse>> getCountryByName(String name) async {
+  Future<CountryResponse> getCountryByName(String name) async {
     final response = await dio.get(
       "https://restcountries.com/v3.1/translation/$name",
     );
@@ -38,6 +38,6 @@ class CountriesRepositoryImpl implements CountriesRepository {
     if (response.statusCode != 200) {
       throw ServerException(message: response.statusMessage);
     }
-    return List.empty();
+    return CountryResponse();
   }
 }

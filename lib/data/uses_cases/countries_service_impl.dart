@@ -15,7 +15,7 @@ class CountriesServiceImpl implements CountriesService {
   }
 
   @override
-  Future<List<CountryResponse>> getCountryByName(String name) async {
+  Future<CountryResponse> getCountryByName(String name) async {
     var response = await countriesRepository.getCountryByName(name);
     return response;
   }
